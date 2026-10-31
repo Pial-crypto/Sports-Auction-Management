@@ -1,39 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sports Auction Management
+
+A full-stack platform for managing sports tournaments, teams, players, auctions, budgets, matches, and analytics. Built with Next.js, PostgreSQL (Prisma), MongoDB, Redis, and a FastAPI machine-learning service.
+
+## Features
+
+- Tournament lifecycle management with approval workflows.
+- Live auction engine with real-time bidding via Socket.IO.
+- Team and player management, joining requests, and approvals.
+- Budget tracking with transactions and reconciliation.
+- Match scheduling, statistics, and leaderboards.
+- AI-powered player recommendations and market value prediction.
+- Announcements, practice sessions, and performance tracking.
+
+## Tech Stack
+
+- **Frontend**: Next.js 15, React 18, MUI, Tailwind CSS.
+- **Backend**: Next.js API routes, Prisma ORM, PostgreSQL.
+- **Realtime**: Socket.IO + Redis.
+- **ML Service**: FastAPI (Random Forest, XGBoost).
+- **Data**: PostgreSQL, MongoDB, Redis.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
+cp .env.example .env   # configure environment variables
+npx prisma generate
+npx prisma migrate dev
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Testing
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm test
+```
 
-## Learn More
+## Docker
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+docker compose up --build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `src/app` - Next.js routes and API handlers.
+- `src/lib` - Shared libraries (logging, errors, validation, domain logic).
+- `src/components` - React components.
+- `fastapi` - ML recommendation service.
+- `prisma` - Database schema and migrations.
 
-## Deploy on Vercel
+## Security
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- JWT-based authentication with role guards.
+- Rate limiting and secure headers.
+- Audit logging for sensitive operations.
+- Backup and restore endpoints (admin only).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Backup & Recovery
 
+Use the `/api/backup` endpoint or scripts in `scripts/` to create and restore PostgreSQL backups.
 
-///https://chatgpt.com/c/67db3ef8-821c-800d-b046-3509fee7595f  the url where i learnt to use PostGresql in chatGpt
+## License
+
+Proprietary. All rights reserved.
+```
