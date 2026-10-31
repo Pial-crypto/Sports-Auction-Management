@@ -1,36 +1,70 @@
 # Sports Auction Management
 
-A full-stack platform for managing sports tournaments, teams, players, auctions, budgets, matches, and analytics. Built with Next.js, PostgreSQL (Prisma), MongoDB, Redis, and a FastAPI machine-learning service.
-
-## Features
-
-- Tournament lifecycle management with approval workflows.
-- Live auction engine with real-time bidding via Socket.IO.
-- Team and player management, joining requests, and approvals.
-- Budget tracking with transactions and reconciliation.
-- Match scheduling, statistics, and leaderboards.
-- AI-powered player recommendations and market value prediction.
-- Announcements, practice sessions, and performance tracking.
+A full-stack platform for managing sports tournaments, teams, players, auctions, budgets, matches, and analytics.
 
 ## Tech Stack
 
-- **Frontend**: Next.js 15, React 18, MUI, Tailwind CSS.
-- **Backend**: Next.js API routes, Prisma ORM, PostgreSQL.
-- **Realtime**: Socket.IO + Redis.
-- **ML Service**: FastAPI (Random Forest, XGBoost).
-- **Data**: PostgreSQL, MongoDB, Redis.
+- **Frontend**: Next.js 15, React 18, MUI
+- **Backend**: Next.js API routes, Prisma ORM, PostgreSQL
+- **Realtime**: Socket.IO + Redis
+- **ML Service**: FastAPI (Random Forest, XGBoost)
+- **Data**: PostgreSQL, MongoDB, Redis
 
-## Getting Started
+## Prerequisites
+
+- Node.js 20+
+- npm 10+
+- PostgreSQL 14+
+- MongoDB 6+
+- Redis 7+
+- Python 3.11+ (for ML service)
+
+## Setup
+
+### 1. Clone
+
+```bash
+git clone https://github.com/Pial-crypto/Sports-Auction-Management.git
+cd Sports-Auction-Management
+git checkout feature/production-hardening
+```
+
+### 2. Install dependencies
 
 ```bash
 npm install
-cp .env.example .env   # configure environment variables
+```
+
+### 3. Configure environment
+
+```bash
+cp .env.example .env
+```
+
+Edit `.env` and set `DATABASE_URL`, `MONGO_URI`, `REDIS_URL`, `JWT_SECRET`.
+
+### 4. Database
+
+```bash
 npx prisma generate
 npx prisma migrate dev
+```
+
+### 5. Run development server
+
+```bash
 npm run dev
 ```
 
 Open http://localhost:3000.
+
+### 6. ML service (optional)
+
+```bash
+cd fastapi
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
+```
 
 ## Testing
 
@@ -46,22 +80,37 @@ docker compose up --build
 
 ## Project Structure
 
-- `src/app` - Next.js routes and API handlers.
-- `src/lib` - Shared libraries (logging, errors, validation, domain logic).
-- `src/components` - React components.
-- `fastapi` - ML recommendation service.
-- `prisma` - Database schema and migrations.
+- `src/app` - Next.js routes and API handlers
+- `src/lib` - Shared libraries and domain logic
+- `src/components` - React components
+- `src/services` - Service layer
+- `src/data` - Data access repositories
+- `src/models` - Domain models
+- `src/validators` - Validation classes
+- `src/controllers` - Controller layer
+- `src/features` - Feature modules
+- `src/helpers` - Helper classes
+- `src/adapters` - External integration adapters
+- `src/providers` - React context providers
+- `src/hooks` - Custom React hooks
+- `fastapi` - ML recommendation service
+- `prisma` - Database schema and migrations
+- `tests` - Unit, integration, e2e, security, performance tests
+- `docs` - Architecture, security, API reference
 
 ## Security
 
-- JWT-based authentication with role guards.
-- Rate limiting and secure headers.
-- Audit logging for sensitive operations.
-- Backup and restore endpoints (admin only).
+- JWT authentication with role-based access control
+- Rate limiting and secure headers
+- Audit logging for sensitive operations
+- Input validation and sanitization
 
 ## Backup & Recovery
 
-Use the `/api/backup` endpoint or scripts in `scripts/` to create and restore PostgreSQL backups.
+```bash
+node scripts/backup.js
+node scripts/restore.js backups/<file>.dump --dry-run
+```
 
 ## License
 
