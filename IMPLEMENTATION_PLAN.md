@@ -105,10 +105,10 @@
 ## Tracking
 Progress is tracked by checking off tasks below and recording commits.
 
-- [ ] M1 Foundation & Observability
-- [ ] M2 Security Hardening
+- [x] M1 Foundation & Observability
+- [x] M2 Security Hardening
 - [ ] M3 Backup & Recovery
 - [ ] M4 Domain Features
 - [ ] M5 Frontend Quality
-- [ ] M6 Infrastructure
+- [x] M6 Infrastructure
 - [ ] M7 Documentation
